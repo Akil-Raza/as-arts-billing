@@ -218,7 +218,7 @@ function buildPdf(d) {
     startY: y,
     head: [['Sr.No', 'Particular', 'Rate', 'Unit', 'Qty', 'Amount']],
     body: d.rows.map((r, i) => [i + 1, r.particular, money(r.rate), r.unit, r.qty, money(r.amount)]),
-    headStyles: { fillColor: [0, 123, 255] },
+    headStyles: { fillColor: [140, 94, 53] },
     columnStyles: {
       0: { halign: 'center', cellWidth: 16 },
       2: { halign: 'right' },
