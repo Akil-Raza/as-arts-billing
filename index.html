@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.S. Arts - Quotation and Bill</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>A.S. ARTS</h1>
+    <p class="tagline">Interior Design</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabQuote">Create Quotation</button>
+      <button class="tab" id="tabBill">Create Bill</button>
+    </div>
+
+    <div class="card">
+      <div class="cols">
+        <div>
+          <div class="field"><label>Phone 1:</label><input id="phone1"></div>
+          <div class="field"><label>Phone 2:</label><input id="phone2"></div>
+          <div class="field"><label>Address:</label><input id="address"></div>
+        </div>
+        <div>
+          <div class="field"><label>To:</label><input id="to" placeholder="Client name"></div>
+          <div class="field bill-only"><label>PAN no:</label><input id="pan" placeholder="PAN number"></div>
+          <div class="field bill-only"><label>Bill No:</label><input id="billNo" placeholder="Bill number"></div>
+          <div class="field"><label>Date:</label><input id="date" type="date"></div>
+          <div class="field"><label>Subject:</label><input id="subject" placeholder="Subject"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sr.No</th><th>Particular</th><th>Rate</th><th>Unit</th><th>Qty</th><th>Amount</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <button class="action add" id="addRow">Add Row</button>
+      <button class="action remove" id="removeRow">Remove Row</button>
+    </div>
+
+    <div class="field"><label>Total Amount:</label><input id="total" readonly value="0.00"></div>
+    <div class="field"><label>Total Amount (in words):</label><input id="words" readonly value="Zero Rupees Only"></div>
+
+    <button class="action download" id="download">Download Quotation PDF</button>
+  </div>
+
+  <button class="fab" id="fab" title="Document history">&#128220;</button>
+
+  <aside class="panel" id="panel">
+    <header>
+      <h2>Document History</h2>
+      <button class="close" id="closePanel">&#10005;</button>
+    </header>
+    <div id="historyList"></div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
